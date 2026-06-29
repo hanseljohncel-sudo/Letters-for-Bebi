@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Open When ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffe6ee,#fffafc);
+overflow-x:hidden;
+min-height:100vh;
+color:#444;
+}
+
+/* Floating Hearts */
+
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.4;
+pointer-events:none;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:.5;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* Home */
+
+#home{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:30px;
+
+}
+
+.card{
+
+background:white;
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+
+max-width:500px;
+
+width:100%;
+
+text-align:center;
+
+animation:fadeUp 1s;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+h1{
+
+font-family:"Great Vibes",cursive;
+
+font-size:55px;
+
+color:#ff5b8f;
+
+margin-bottom:15px;
+
+}
+
+.subtitle{
+
+line-height:1.8;
+
+margin-bottom:35px;
+
+color:#666;
+
+}
+
+button{
+
+border:none;
+
+padding:16px 35px;
+
+border-radius:40px;
+
+background:#ff5b8f;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+/* Letter Page */
+
+#letters{
+
+display:none;
+
+padding:40px 20px 80px;
+
+max-width:800px;
+
+margin:auto;
+
+}
+
+.title{
+
+text-align:center;
+
+font-family:"Great Vibes",cursive;
+
+font-size:50px;
+
+color:#ff5b8f;
+
+margin-bottom:10px;
+
+}
+
+.subtitle2{
+
+text-align:center;
+
+margin-bottom:40px;
+
+color:#777;
+
+}
+
+.envelope{
+
+background:white;
+
+margin:18px 0;
+
+border-radius:20px;
+
+box-shadow:0 12px 25px rgba(0,0,0,.08);
+
+overflow:hidden;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.envelope:hover{
+
+transform:translateY(-4px);
+
+}
+
+.header{
+
+padding:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+font-size:18px;
+
+font-weight:600;
+
+}
+
+.paper{
+
+background:#fffdf9;
+
+max-height:0;
+
+overflow:hidden;
+
+transition:max-height .8s ease;
+
+padding:0 25px;
+
+}
+
+.paper.open{
+
+padding:25px;
+
+max-height:700px;
+
+}
+
+.message{
+
+white-space:pre-line;
+
+line-height:1.9;
+
+font-size:15px;
+
+}
+
+#finalButton{
+
+display:none;
+
+margin:50px auto;
+
+}
+
+/* Secret */
+
+#secret{
+
+display:none;
+
+height:100vh;
+
+padding:40px;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+}
+
+.secretCard{
+
+background:white;
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+
+max-width:700px;
+
+}
+
+.secretCard h2{
+
+font-family:"Great Vibes";
+
+font-size:55px;
+
+color:#ff5b8f;
+
+margin-bottom:20px;
+
+}
+
+.secretCard p{
+
+line-height:2;
+
+font-size:17px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="home">
+
+<div class="card">
+
+<h1>For My Bebi ❤️</h1>
+
+<p class="subtitle">
+
+Whenever you need me,
+
+there will always be a letter waiting for you.
+
+No matter what you're feeling,
+
+I hope these little letters remind you
+
+how deeply you are loved.
+
+</p>
+
+<button onclick="openLetters()">
+
+💌 Open My Heart
+
+</button>
+
+</div>
+
+</div>
+
+<div id="letters">
+
+<h2 class="title">
+
+Open When...
+
+</h2>
+
+<p class="subtitle2">
+
+Choose a letter whenever you need me.
+
+</p>
+<!-- Letter 1 -->
+<div class="envelope">
+
+<div class="header">
+<span>💖 Open when you miss me</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+Hi love,
+
+If you're reading this, I'm probably missing you just as much.
+
+I hope you can imagine me holding your hand and giving you the warmest hug.
+
+No matter how far apart we are or how busy life gets, you are always on my mind.
+
+Thank you for loving me.
+
+I can't wait until we're together again.
+
+I love you more than words can ever explain.
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Letter 2 -->
+
+<div class="envelope">
+
+<div class="header">
+<span>🌸 Open when you're sad</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+My beautiful girl,
+
+Bad days don't last forever.
+
+Whatever you're going through, remember that you never have to face it alone.
+
+You're stronger than you think.
+
+Kinder than you realize.
+
+More amazing than you believe.
+
+And I'll always be here cheering for you.
+
+I love you endlessly.
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Letter 3 -->
+
+<div class="envelope">
+
+<div class="header">
+<span>🌙 Open when you can't sleep</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+Close your eyes for a second.
+
+Imagine we're lying beside each other, talking about everything and nothing.
+
+I'd play with your hair, tell you how beautiful you are, and wait until you drift off to sleep.
+
+Sleep well, my love.
+
+I'll be loving you tomorrow just as much as I do today.
+
+Goodnight.
+
+🤍
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Letter 4 -->
+
+<div class="envelope">
+
+<div class="header">
+<span>😊 Open when you need a smile</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+Smile for me.
+
+Remember all our random conversations.
+
+The little jokes.
+
+The times we laughed until our stomachs hurt.
+
+Those memories are my favorite.
+
+And I can't wait to create thousands more with you.
+
+Your smile will always be my favorite view.
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Letter 5 -->
+
+<div class="envelope">
+
+<div class="header">
+<span>🌈 Open when you're overthinking</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+Take a deep breath, love.
+
+Not everything has to be figured out today.
+
+Sometimes resting is enough.
+
+Sometimes simply existing is enough.
+
+You don't have to be perfect.
+
+You already mean everything to me exactly as you are.
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Letter 6 -->
+
+<div class="envelope">
+
+<div class="header">
+<span>😂 Open when you need a laugh</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+Quick reminder...
+
+You're dating someone who absolutely adores you.
+
+Sends random memes.
+
+Acts a little crazy sometimes.
+
+But loves you with his whole heart.
+
+I hope I made you smile.
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Letter 7 -->
+
+<div class="envelope">
+
+<div class="header">
+<span>🤍 Open when you need reassurance</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+In case your mind is telling you otherwise...
+
+Yes, I still choose you.
+
+Yes, I still love you.
+
+Yes, you're enough.
+
+Today.
+
+Tomorrow.
+
+Every day after that.
+
+No matter what.
+
+Always.
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Letter 8 -->
+
+<div class="envelope">
+
+<div class="header">
+<span>💕 Open when you want to remember us</span>
+<span>♡</span>
+</div>
+
+<div class="paper">
+
+<div class="message">
+
+Out of all the memories I've made,
+
+my favorite ones are the ones that include you.
+
+Every smile.
+
+Every hug.
+
+Every conversation.
+
+Every little moment.
+
+You have become my favorite chapter in life.
+
+And I can't wait to write the rest of our story together.
+
+I love you.
+
+Forever.
+
+❤️
+
+</div>
+
+</div>
+
+</div>
+
+<button id="finalButton">
+
+❤️ One Last Letter ❤️
+
+</button>
+
+</div>
+
+<div id="secret">
+
+<div class="secretCard">
+
+<h2>My Final Letter</h2>
+
+<p>
+
+If you've made it here...
+
+Thank you for opening every little piece of my heart.
+
+I hope these letters reminded you how loved you are.
+
+No matter what life brings us...
+
+I promise to keep choosing you.
+
+To support you.
+
+To make you laugh.
+
+To celebrate your victories.
+
+To comfort you on difficult days.
+
+And to love you with everything I have.
+
+Thank you for being the best thing that's ever happened to me.
+
+I love you today.
+
+Tomorrow.
+
+And for every tomorrow after that.
+
+Forever yours,
+
+❤️
+
+</p>
+
+</div>
+
+</div>
+<script>
+// Open the letter page
+function openLetters() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("letters").style.display = "block";
+}
+
+const envelopes = document.querySelectorAll(".envelope");
+const finalButton = document.getElementById("finalButton");
+const secret = document.getElementById("secret");
+
+let openedLetters = 0;
+
+// Typewriter Effect
+function typeWriter(element) {
+
+    if(element.dataset.done) return;
+
+    element.dataset.done = "true";
+
+    const text = element.textContent.trim();
+
+    element.textContent = "";
+
+    let i = 0;
+
+    const speed = 18;
+
+    function typing(){
+
+        if(i < text.length){
+
+            element.textContent += text.charAt(i);
+
+            i++;
+
+            setTimeout(typing, speed);
+
+        }
+
+    }
+
+    typing();
+
+}
+
+// Envelope Click
+envelopes.forEach((envelope)=>{
+
+    envelope.addEventListener("click",()=>{
+
+        const paper = envelope.querySelector(".paper");
+        const message = envelope.querySelector(".message");
+
+        if(!paper.classList.contains("open")){
+
+            paper.classList.add("open");
+
+            typeWriter(message);
+
+            if(!envelope.dataset.opened){
+
+                envelope.dataset.opened = "true";
+
+                openedLetters++;
+
+            }
+
+            if(openedLetters === envelopes.length){
+
+                setTimeout(()=>{
+
+                    finalButton.style.display = "block";
+
+                    finalButton.scrollIntoView({
+                        behavior:"smooth"
+                    });
+
+                },700);
+
+            }
+
+        }else{
+
+            paper.classList.remove("open");
+
+        }
+
+    });
+
+});
+
+// Final Letter
+finalButton.addEventListener("click",()=>{
+
+    document.getElementById("letters").style.display = "none";
+
+    secret.style.display = "flex";
+
+});
+
+// Floating Hearts
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["❤️","💖","💕","🤍"][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize = (18 + Math.random()*18) + "px";
+
+    heart.style.animationDuration = (6 + Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },11000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
